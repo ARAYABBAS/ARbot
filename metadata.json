@@ -1,0 +1,6 @@
+{
+  "name": "AR-BOT",
+  "description": "AR-BOT (Arifuddin Robot) — asisten AI pribadi dengan karakter 3D interaktif, obrolan cerdas berbahasa Indonesia, pengenalan suara, dan Text-to-Speech.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

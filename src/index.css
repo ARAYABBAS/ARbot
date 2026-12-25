@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    font-family: var(--font-sans);
+    background-color: #f5f8ff;
+    color: #0f172a;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Custom subtle scrollbar for conversation history */
+.ar-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.ar-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.ar-scroll::-webkit-scrollbar-thumb {
+  background: rgba(37, 99, 235, 0.16);
+  border-radius: 9999px;
+}
+.ar-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(37, 99, 235, 0.3);
+}
+
+/* Clean markdown styling for assistant replies */
+.ar-markdown {
+  line-height: 1.65;
+}
+.ar-markdown p {
+  margin-bottom: 0.55rem;
+}
+.ar-markdown p:last-child {
+  margin-bottom: 0;
+}
+.ar-markdown ul,
+.ar-markdown ol {
+  margin: 0.45rem 0 0.6rem 1.25rem;
+  padding: 0;
+}
+.ar-markdown ul {
+  list-style-type: disc;
+}
+.ar-markdown ol {
+  list-style-type: decimal;
+}
+.ar-markdown li {
+  margin-bottom: 0.25rem;
+}
+.ar-markdown strong {
+  font-weight: 600;
+  color: #0f172a;
+}
+.ar-markdown code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.875em;
+  background-color: rgba(37, 99, 235, 0.08);
+  color: #1e40af;
+  padding: 0.12rem 0.35rem;
+  border-radius: 0.375rem;
+}
+.ar-markdown pre {
+  background-color: #0f172a;
+  color: #f8fafc;
+  padding: 0.85rem 1rem;
+  border-radius: 0.75rem;
+  overflow-x: auto;
+  margin: 0.65rem 0;
+  font-size: 0.85em;
+}
+.ar-markdown pre code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+}
+.ar-markdown h1,
+.ar-markdown h2,
+.ar-markdown h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: #0f172a;
+  margin-top: 0.75rem;
+  margin-bottom: 0.35rem;
+}
+.ar-markdown h3 {
+  font-size: 1rem;
+}
+
+/* Smooth acoustic equalizer bars for voice input/output */
+@keyframes ar-wave {
+  0%, 100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.ar-bar {
+  transform-origin: center;
+  animation: ar-wave 0.9s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ar-bar {
+    animation: none;
+    transform: scaleY(0.7);
+  }
+}
